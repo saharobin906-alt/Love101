@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 10%;
+    position: relative;
+    min-height: 300px;
+    transition: all 0.6s ease;
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s ease;
+}
+
+h1 {
+    font-size: 28px;
+    color: #ff2e88;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 17px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background-color: #ff2e88;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.08);
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff2e88;
+    position: absolute;
+}
+
+#loveMeter {
+    width: 65%;
+    height: 18px;
+    background: #fff;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff2e88, #ff66a3);
+    transition: width 0.6s ease;
+}
+
+.specialText {
+    font-size: 16px;
+    color: #444;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>Hey… I need just one minute of your attention 🥺</h1>
+    <button onclick="startLove()">Start 💖</button>
+</div>
+
+<script>
+
+let stage = 0;
+let loveLevel = 0;
+
+let noEmojis = ["🙄","😏","😜","😝","😤","😬","😳","🤭","😅","🥲","😈","🤨","😵","🫣","😹","😴","🤪","😌","😒","😩"];
+
+let questions = [
+"Before anything… do you know how special you are to me? 💕",
+"Do you realize you are my favorite notification? 📱💖",
+"Would you allow me to keep annoying you forever? 😌",
+"What if I promise unlimited hugs for lifetime? 🤗",
+"What about random forehead kisses daily? 😚",
+"Can I officially call you mine this Valentine? 💘",
+"If I say you mean the world to me… will you believe me? 🌎",
+"Would you choose me again and again? 🥹",
+"Will you be my Valentine? ❤️"
+];
+
+function startLove() {
+    document.getElementById("main").innerHTML = `
+        <h1 id="question" class="fade">${questions[stage]}</h1>
+        <div id="loveMeter"><div id="fill"></div></div>
+        <p class="specialText">Warning: Saying YES increases happiness levels 💗</p>
+        <button id="yesBtn" onclick="nextStage()">YES 😌</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 🙄</button>
+    `;
+
+    setTimeout(() => {
+        document.getElementById("question").classList.add("show");
+    }, 100);
+
+    placeNoButton();
+}
+
+function placeNoButton(){
+    let btn = document.getElementById("noBtn");
+    btn.style.left = "55%";
+    btn.style.top = "65%";
+}
+
+function moveNo() {
+    let btn = document.getElementById("noBtn");
+
+    let maxX = window.innerWidth - 160;
+    let maxY = window.innerHeight - 120;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    let randomEmoji = noEmojis[Math.floor(Math.random() * noEmojis.length)];
+    btn.innerHTML = "NO " + randomEmoji;
+}
+
+function nextStage() {
+
+    loveLevel += 12;
+    document.getElementById("fill").style.width = loveLevel + "%";
+
+    stage++;
+
+    if(stage < questions.length){
+        let q = document.getElementById("question");
+        q.classList.remove("show");
+        setTimeout(()=>{
+            q.innerText = questions[stage];
+            q.classList.add("show");
+        },400);
+    }
+    else {
+        finalScreen();
+    }
+}
+
+function finalScreen() {
+    document.body.innerHTML = `
+        <div class="container show">
+            <h1>🎉 YOU SAID YES 🎉</h1>
+            <p class="specialText">
+            I don’t need a thousand reasons…  
+            You are my calm, my chaos, my favorite person. 💖  
+            Thank you for choosing me.
+            </p>
+            <button onclick="extraSurprise()">One Last Click 💌</button>
+        </div>
+    `;
+}
+
+function extraSurprise() {
+    document.body.innerHTML = `
+        <div class="container show">
+            <h1>Happy Valentine's Day ❤️</h1>
+            <p class="specialText">
+            ✔ Unlimited cuddles<br>
+            ✔ Daily compliments<br>
+            ✔ Forever support<br>
+            ✔ Me choosing you every single day<br><br>
+            You are not just special…  
+            You are irreplaceable. 💘
+            </p>
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
+
